@@ -7,6 +7,8 @@ class ReturnPicking(models.TransientModel):
 
     def _create_exchange(self, return_picking):
         exchange_picking = super()._create_exchange(return_picking)
+        if return_picking:
+            return_picking.is_exchange_delivery = True
         if exchange_picking:
             exchange_picking.is_exchange_delivery = True
         return exchange_picking
